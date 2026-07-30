@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Post - BlogSphere</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">📝 BlogSphere</a>
+      <div class="nav-links" id="navLinks"></div>
+    </div>
+  </nav>
+
+  <main class="container narrow">
+    <div class="form-card">
+      <h1>Create a New Post</h1>
+      <div id="message" class="message"></div>
+      <form id="postForm">
+        <label for="title">Title</label>
+        <input type="text" id="title" required placeholder="Give your post a title" />
+
+        <label for="content">Content</label>
+        <textarea id="content" required rows="10" placeholder="Write your post here..."></textarea>
+
+        <button type="submit" class="btn btn-primary btn-block">Publish Post</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    requireLogin();
+    renderNav();
+
+    document.getElementById('postForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('title').value;
+      const content = document.getElementById('content').value;
+      const msg = document.getElementById('message');
+      try {
+        const post = await api.post('/posts', { title, content }, true);
+        window.location.href = `post.html?id=${post.id}`;
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'message error';
+      }
+    });
+  </script>
+</body>
+</html>

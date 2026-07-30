@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - BlogSphere</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">📝 BlogSphere</a>
+      <div class="nav-links" id="navLinks"></div>
+    </div>
+  </nav>
+
+  <main class="container narrow">
+    <div class="form-card">
+      <h1>Login</h1>
+      <div id="message" class="message"></div>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" required placeholder="you@example.com" />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" required placeholder="Your password" />
+
+        <button type="submit" class="btn btn-primary btn-block">Login</button>
+      </form>
+      <p class="form-footer">Don't have an account? <a href="register.html">Register here</a></p>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const msg = document.getElementById('message');
+      try {
+        const data = await api.post('/auth/login', { email, password });
+        saveSession(data.token, data.user);
+        window.location.href = 'index.html';
+      } catch (err) {
+        msg.textContent = err.message;
+        msg.className = 'message error';
+      }
+    });
+    renderNav();
+  </script>
+</body>
+</html>
